@@ -1,8 +1,48 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+
+    <div class="row align-items-center">
+
+        <!-- LEFT SIDE IMAGE -->
+
+        <div class="col-md-6 text-center">
+
+            <img src="~/images/salon.jpg"
+                 class="img-fluid rounded shadow"
+                 alt="Luxe Nail & Spa" />
+
+        </div>
+
+        <!-- RIGHT SIDE TEXT -->
+
+        <div class="col-md-6 text-center">
+
+            <h1 class="display-2">
+                Luxe Nail & Spa
+            </h1>
+
+            <p class="lead">
+                Luxury Beauty & Relaxation
+            </p>
+
+            <p>
+                Pamper yourself with premium nail care,
+                relaxing spa treatments, and luxurious beauty services.
+            </p>
+
+            <a class="btn btn-dark btn-lg mt-3"
+               asp-controller="Appointments"
+               asp-action="Add">
+
+                BOOK APPOINTMENT
+
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

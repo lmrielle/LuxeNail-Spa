@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+@model LuxeNail_Spa.Models.AddAppointmentViewModel
+
+<div class="container mt-5">
+
+    <h1>Book an Appointment</h1>
+
+    <form method="post">
+
+        <div class="mt-3">
+            <label>Name</label>
+            <input type="text"
+                   class="form-control"
+                   asp-for="CustomerName"
+                   placeholder="Enter your name"
+                   required />
+        </div>
+
+        <div class="mt-3">
+            <label>Email</label>
+            <input type="email"
+                   class="form-control"
+                   asp-for="Email"
+                   placeholder="Enter your email"
+                   required />
+        </div>
+
+        <div class="mt-3">
+            <label>Contact Number</label>
+            <input type="text"
+                   class="form-control"
+                   asp-for="Phone"
+                   placeholder="Enter your contact number"
+                   required />
+        </div>
+
+        <div class="mt-3">
+            <label>Service</label>
+
+            <select class="form-control"
+
+                    asp-for="Service">
+
+                <option value="" disabled selected>
+                    Select a service
+                </option>
+
+
+                <option>Classic Manicure</option>
+                <option>Gel Manicure</option>
+                <option>Acrylic Full Set</option>
+                <option>Acrylic Fill-in</option>
+                <option>Nail Art & Design</option>
+
+                <option>Classic Pedicure</option>
+                <option>Gel Pedicure</option>
+                <option>Spa Pedicure</option>
+
+                <option>Swedish Massage</option>
+                <option>Back, Neck & Shoulder Massage</option>
+                <option>Head & Scalp Massage</option>
+
+            </select>
+        </div>
+
+        <div class="mt-3">
+            <label>Appointment Date</label>
+
+            <input type="datetime-local"
+                   class="form-control"
+                   asp-for="AppointmentDate"
+                   required />
+        </div>
+
+        <div class="mt-3">
+            <button type="submit"
+                    class="btn btn-dark">
+                Book Now
+            </button>
+        </div>
+
+    </form>
+
+</div>

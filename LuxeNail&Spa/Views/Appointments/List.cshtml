@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Appointments";
+}
+
+@model List<LuxeNail_Spa.Models.Entities.Appointment>
+
+<div class="container mt-5">
+
+    <h1>Appointments</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["SuccessMessage"]
+
+        </div>
+    }
+
+    <a class="btn btn-dark mb-3"
+       asp-controller="Appointments"
+       asp-action="Add">
+
+        Add Appointment
+
+    </a>
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var appointment in Model)
+            {
+                <tr>
+
+                    <td>@appointment.CustomerName</td>
+                    <td>@appointment.Email</td>
+                    <td>@appointment.Phone</td>
+                    <td>@appointment.Service</td>
+                    <td>@appointment.AppointmentDate.ToShortDateString()</td>
+
+                    <td>
+
+                        <a class="btn btn-primary"
+                           asp-controller="Appointments"
+                           asp-action="Edit"
+                           asp-route-id="@appointment.Id">
+
+                            Edit
+
+                        </a>
+
+                        <form method="post"
+                              asp-action="Delete"
+                              asp-route-id="@appointment.Id"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

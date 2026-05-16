@@ -9,37 +9,72 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/LuxeNail_Spa.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">LuxeNail_Spa</a>
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Luxe Nail & Spa</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav ms-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @(Context.Request.Path == "/" || Context.Request.Path == "/Home/Index" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Index">HOME</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link @(Context.Request.Path == "/Home/About" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="About">ABOUT</a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(Context.Request.Path == "/Home/Services" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Services">SERVICES</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(Context.Request.Path == "/Home/Contact" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Contact">CONTACT</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(Context.Request.Path == "/Home/Feedback" ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Feedback">FEEDBACK</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Appointments") ? "active" : "")"
+                               asp-controller="Appointments"
+                               asp-action="List">
+                                APPOINTMENTS
+                            </a>
+                        </li>
+
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    <main role="main" class="flex-fill">
+        <div class="container pb-3">
             @RenderBody()
-        </main>
-    </div>
+        </div>
+    </main>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - LuxeNail_Spa - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="container text-center py-3">
+
+            &copy; 2026 Luxe Nail & Spa
+
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
